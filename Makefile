@@ -5,6 +5,7 @@ TIMEOUT ?= 10m
 ITERATIONS ?= 10
 PLATFORM ?= linux/$(shell go env GOARCH)
 PUSH ?= false
+ORACLE ?= $(or $(shell go env GOBIN),$(shell go env GOPATH)/bin)/go-k8s-rbac-oracle
 
 .PHONY: build
 build: ## Build the probe binary.
@@ -44,3 +45,8 @@ probe: ## Run one probe cycle as a Job in the current cluster, print its logs, t
 	status=$$?; \
 	kubectl logs job/$$name || true; \
 	exit $$status
+
+.PHONY: rbac-check
+rbac-check: ## Check the chart's RBAC against the API calls the code can make. Installs go-k8s-rbac-oracle if missing.
+	@test -x $(ORACLE) || go install github.com/spectrocloud-labs/go-k8s-rbac-oracle@latest
+	$(ORACLE) -config oracle-config.yaml -strict -strict-unused

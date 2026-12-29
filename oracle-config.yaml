@@ -1,0 +1,14 @@
+firstParty:
+  - github.com/arturshadnik/server-read-probe
+
+targets:
+  - name: server-read-probe
+    dir: .
+    main: .
+    identities:
+      - name: manager
+        rbac:
+          chart: charts/server-read-probe
+          release: server-read-probe
+          namespace: default
+          serviceAccount: server-read-probe
