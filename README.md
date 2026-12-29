@@ -96,3 +96,7 @@ The probe logs only item counts, timings and heap size, never object contents.
 make reviewable   # go fmt, go vet, go test, go mod tidy
 make test
 ```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
