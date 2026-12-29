@@ -1,0 +1,46 @@
+# Default values for server-read-probe.
+
+replicaCount: 1
+
+image:
+  repository: quay.io/arturshadnik/server-read-probe
+  tag: dev
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: "server-read-probe"
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+# Extra arguments passed to the probe, for example ["--iterations=20", "--interval=1m"].
+args: []
+
+# When true, run a single cycle as a Job instead of a long-running Deployment.
+once: false
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

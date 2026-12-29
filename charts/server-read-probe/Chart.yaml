@@ -1,0 +1,6 @@
+apiVersion: v2
+name: server-read-probe
+description: Measures cluster-wide list and get latency through the controller-runtime informer cache and the API server
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

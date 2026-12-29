@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "server-read-probe.fullname" . }}
+  labels:
+    {{- include "server-read-probe.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: [secrets, configmaps, services, pods]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "server-read-probe.fullname" . }}
+  labels:
+    {{- include "server-read-probe.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "server-read-probe.fullname" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "server-read-probe.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}

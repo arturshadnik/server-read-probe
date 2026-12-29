@@ -1,0 +1,24 @@
+{{- if .Values.once }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "server-read-probe.fullname" . }}
+  labels:
+    {{- include "server-read-probe.labels" . | nindent 4 }}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        {{- include "server-read-probe.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      {{- include "server-read-probe.podSpec" . | nindent 6 }}
+      restartPolicy: Never
+{{- end }}
